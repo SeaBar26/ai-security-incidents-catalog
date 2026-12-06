@@ -1,6 +1,6 @@
 # AI Security Incidents Catalog
 
-A catalogued database of **112 AI security incidents, breaches, and AI-enabled hacks** from November 2025 onward, with analysis and defenses. Maintained by [Orakl](https://bvaluable.com/orakl), an AI news and security coverage outlet, and updated weekly.
+A catalogued database of **112 AI security incidents, breaches, and AI-enabled hacks** from November 2025 onward, with analysis and defenses. Maintained by [Orakl](https://oraklnews.com), an AI news and security coverage outlet, and updated weekly.
 
 AI did not invent new kinds of hacking. It industrialized the existing kinds: finding old bugs in core software in hours, turning patches into exploits in days, running intrusions at machine speed with stolen credentials, compromising the AI tools developers trust, and impersonating voices and faces well enough to move nine-figure sums. This catalog tracks the confirmed record, entry by entry, with sources.
 
@@ -26,7 +26,7 @@ Every entry rests on public reporting: vendor advisories, CISA and FBI publicati
 
 Refreshed weekly as new incidents are confirmed. Orakl covers the biggest developments as they land:
 
-- Orakl: https://bvaluable.com/orakl
+- Orakl: https://oraklnews.com
 - Instagram: https://www.instagram.com/orakl_ai
 
 ## Maintainer

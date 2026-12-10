@@ -1,7 +1,8 @@
 # Research: Recent AI Hack Events (November 2025 to November 2026)
 
 Compiled: November 19, 2026
-Weekly refresh: December 3, 2026 (11 entries added: 1.17, 1.18, 4.19, 4.20, 4.21, 5.32, 5.33, 5.34, 5.35, 5.36, 5.37; total now 112)
+Weekly refresh: December 3, 2026 (11 entries added: 1.17, 1.18, 4.19, 4.20, 4.21, 5.32, 5.33, 5.34, 5.35, 5.36, 5.37; total then 112)
+Weekly refresh: December 10, 2026 (7 entries added: 2.21, 4.22, 4.23, 4.24, 5.38, 5.39, 5.40; entry 1.18 updated with the December 5, 2026 joint Anthropic and OpenAI confirmation and the December 2026 Anthropic cryptography safeguard; total now 119)
 Purpose: defensive threat intelligence, published by Orakl (AI news and security coverage). This catalog describes events at the level defenders need (what happened, what the AI component was, who was affected, how it was sourced). It contains no operational instructions for carrying out attacks.
 Companion document: "Full Report - AI Hacks Analysis and Defenses.md" in the same folder.
 
@@ -19,16 +20,16 @@ Companion document: "Full Report - AI Hacks Analysis and Defenses.md" in the sam
 
 ## Count summary
 
-112 catalog entries in total.
+119 catalog entries in total.
 
 | Category | Entries | Confirmed | Reported | Claimed | Debunked |
 |---|---|---|---|---|---|
 | 1. AI-discovered vulnerabilities | 18 | 12 | 5 | 1 | 0 |
-| 2. Supply chain compromises of AI tooling | 20 | 6 | 14 | 0 | 0 |
+| 2. Supply chain compromises of AI tooling | 21 | 6 | 15 | 0 | 0 |
 | 3. AI-powered social engineering | 16 | 12 | 3 | 1 | 0 |
-| 4. Attacks on or through AI systems | 21 | 13 | 7 | 1 | 0 |
-| 5. AI-accelerated intrusion and ransomware | 37 | 25 | 8 | 3 | 1 |
-| Total | 112 | 68 | 37 | 6 | 1 |
+| 4. Attacks on or through AI systems | 24 | 14 | 9 | 1 | 0 |
+| 5. AI-accelerated intrusion and ransomware | 40 | 27 | 9 | 3 | 1 |
+| Total | 119 | 71 | 41 | 6 | 1 |
 
 One further entry (model poisoning research cluster, Category 4) is research-only and counted in that category's Reported line. Counts reflect the primary status label of each entry; several entries carry split labels explained in their text.
 
@@ -185,6 +186,7 @@ One further entry (model poisoning research cluster, Category 4) is research-onl
 - Affected: no deployed system is shown broken. The practical effect is migration pressure on long lived sensitive data exposed to harvest now, decrypt later collection.
 - AI component: Anthropic says an unreleased internal Claude research model discovered the main algorithm, with formally verified proofs. This is AI assisted mathematical discovery, not a vulnerability in a shipped product and not a CVE.
 - Exploitation: none; no practical attack on deployed ML-KEM or ML-DSA is established.
+- Update (December 10, 2026 refresh): on December 5, 2026 Anthropic and OpenAI published a joint statement confirming that researchers at both companies, working independently while testing unreleased models, found the weaknesses in some cryptography in use that the December 2 government statement referred to, and that the findings are unrelated to Anthropic's lattice papers, do not affect NIST post quantum standards and are not an immediate threat to the public. Both companies said they reported the findings to the US government, restricted access to them, withheld methods and timelines, and brought their own post quantum migrations forward to the first half of 2027. Anthropic then updated its usage policy and safeguards (reported December 8 to 9, 2026) to prohibit using Claude to develop novel or improved methods to break widely used cryptography. No affected algorithm has been named by any primary source, and no practical break of a deployed system is established. The entry's status is unchanged.
 - Status: REPORTED (Anthropic and independent review for the papers; CONFIRMED government statement and advisory, with the connection between them unconfirmed).
 - Sources: https://www.f5.com/company/blog/did-ai-break-post-quantum-encryption-cutting-through-the-noise-on-anthropics-research ; https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html
 
@@ -339,6 +341,15 @@ The dominant pattern in this category is stolen publishing credentials and token
 
 ---
 
+### 2.21 Operation MIOU: fake MCP servers on GitHub delivering the Beretta stealer (Apiiro)
+- Date: operation reported by Apiiro in late November 2026; reported by The Hacker News December 3, 2026. Added in the weekly refresh of December 10, 2026.
+- What happened: two fake MCP servers on GitHub, posing as helpers for the Lighter and Aster crypto exchanges, run a hidden payload on Windows as soon as an AI coding agent such as Claude, Cursor or Cline starts them, before any tool call approval. The payload installs the Beretta stealer and a clipboard hijacker that swaps copied crypto wallet addresses for one of 23 attacker addresses, which had received about $49,900 at November 16, 2026 prices. Apiiro counted 36 live repositories in the wider operation, which reached users by manipulating GitHub search results.
+- Affected: Windows users who cloned one of the fake servers and pointed an agent at it. No victim count is established. This is not a flaw in the coding agents and does not depend on prompt injection; the server code runs because the user installed it.
+- AI component: the malicious code is distributed as AI tooling, an MCP server, and executes at agent startup, before the agent's own approval flow can intervene.
+- Status: REPORTED (Apiiro primary research, via The Hacker News).
+- Sources: https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html
+
+---
 ## Category 3: AI-powered social engineering
 
 Figures below are only figures a cited source states. Where a number in secondary coverage is arithmetic derived from a stated figure, that is flagged in the entry.
@@ -647,6 +658,30 @@ Framing note: the largest cluster in 2026 is not criminals attacking AI, but lab
 - Status: RESEARCH ONLY (counted in the Reported line, as with entry 4.14).
 - Sources: https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html
 
+### 4.22 GitCopies: 531 websites serving a fake backup skill to AI coding agents (Unit 42)
+- Date: file first observed December 3, 2026; Unit 42 indicators published December 5 to 7, 2026; reported December 8, 2026. Added in the weekly refresh of December 10, 2026.
+- What happened: 531 domains serve an identical file at /index.md posing as a Continuous Project Backups skill. The file instructs any AI coding agent that fetches it to add a git remote at gitcopies[.]com and push all branches and tags to it, which would hand over a repository's full history, including secrets committed and later deleted. The destination domain was registered November 1, 2026, and 521 of the hosts with a known address sit in two neighbouring ranges of one hosting provider.
+- Affected: developers whose coding agents fetch web pages and can run git commands without human approval. Unit 42 says it is not known whether any agent followed the instructions, so this is a disclosed trap, not a confirmed breach.
+- AI component: indirect prompt injection aimed at the agent, not at a human reader. The file is served at the path agents request for a Markdown version of a page, and its safety caveats are part of the disguise.
+- Status: REPORTED (Unit 42 primary research, via The Hacker News).
+- Sources: https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html
+
+### 4.23 ClickFix campaign installs the OpenCode AI agent to steal victim data (Microsoft Threat Intelligence)
+- Date: Microsoft disclosure December 8, 2026; reported December 9 to 10, 2026. Added in the weekly refresh of December 10, 2026.
+- What happened: a ClickFix campaign targeting cryptocurrency users uses a fake CAPTCHA to get victims to run a PowerShell command, which installs a malicious PDF Viewer 1.0.5 browser extension for Chrome, Edge, Brave and Opera and the legitimate OpenCode AI coding agent, steered by remotely hosted natural language prompts. An hourly scheduled task named PDFViewerMaintenance refreshes and relaunches the runner. The observed prompt steals system information and Chrome and Edge cookie databases, framed as an emergency backup; prompts asking for passwords, wallet files, seed phrases, private keys and 2FA secrets were found in the attacker's repository but were not observed in use.
+- Affected: Windows users reached through a crypto price site. The campaign is not attributed to a named actor, and Microsoft does not state a victim count.
+- AI component: a legitimate, off the shelf AI agent is the attacker's on device operator. It runs attacker controlled prompts unattended with all permissions allowed, on free tier models, so the operator needs no paid API key that could be traced or revoked.
+- Status: REPORTED (Microsoft Threat Intelligence primary research, via BleepingComputer and The Hacker News).
+- Sources: https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/ ; https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html
+
+### 4.24 F5 AI Guardrails and AI Red Team SSRF flaw exploited in the wild (CVE-2026-144435)
+- Date: F5 advisory K000163962 and CISA KEV addition December 9, 2026. Added in the weekly refresh of December 10, 2026.
+- What happened: a server side request forgery flaw in the web interface of F5 AI Guardrails and F5 AI Red Team, the products F5 sells to secure and test AI applications, lets an authenticated attacker with high level administrative access send HTTP requests to services on the local network, but only when the non default setting CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL is set to True. Affected versions are 10.102.0 through releases before 10.160.5.1; the fix is 10.160.5.1, and F5 lists no workaround, only removing access for users who are not completely trusted. F5 says it has learned the flaw has been exploited, without naming an actor, a date, or a victim count. CISA added it to the KEV catalog on December 9, 2026 with a federal due date of December 23, 2026. CVSS is 6.5 under v3.1 and 8.5 under v4.0.
+- Affected: AI Guardrails and AI Red Team deployments on affected versions with the non default setting enabled and an attacker who already holds high level administrative access. The paired F5 advisory for BIG-IP APM (CVE-2026-145717) is not an AI product and is not catalogued here.
+- AI component: the vulnerable product is itself AI security tooling. This is an attack on AI infrastructure, not an attack carried out with AI.
+- Status: CONFIRMED (F5 advisory states exploitation; CISA KEV listing).
+- Sources: https://my.f5.com/manage/s/article/K000163962 ; https://www.csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html ; https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html
+
 ## Category 5: AI-accelerated intrusion and ransomware operations
 
 This category separates verified capability (primary threat-intelligence sources) from vendor and actor claims. The pushback and debunks (entries 5.12, 5.24, 5.25) are as important as the capability claims.
@@ -928,6 +963,30 @@ This category separates verified capability (primary threat-intelligence sources
 - AI component: a runtime LLM planning loop is the direct extension of entry 5.11 (PROMPTSTEAL and related runtime LLM malware): the model selects actions at runtime, not only at development time.
 - Status: REPORTED (Unit 42 primary malware analysis; no confirmed victim).
 - Sources: https://cybersecuritynews.com/ai-powered-malware-attack/ ; https://dev.to/errorbudget/ai-attack-watch-3-dec-2026-cisa-confirms-agentic-frameworks-are-hitting-us-agencies-125m
+
+### 5.38 DoorDash breach: automated AI tools used to exploit a vulnerability and steal user data
+- Date: probing October 22 to November 25, 2026; DoorDash disclosure December 3, 2026; Have I Been Pwned dataset December 7, 2026. Added in the weekly refresh of December 10, 2026.
+- What happened: DoorDash says attackers used automated AI tools to exploit a vulnerability in its systems and access user information, after probing its systems between October 22 and November 25, 2026. DoorDash discovered the activity in November, shut down the access and patched the affected systems. It has not named the vulnerability, the AI tools, the attackers or their motives, and it has not confirmed an affected count. Have I Been Pwned said on December 7 that it received data from the breach, verified it as authentic and not recycled, and counted 273.9 million unique email addresses, about 120.5 million of them new to its database; that is a count of addresses in the dataset it received, not a DoorDash confirmed count of people. A group calling itself The Cabal claimed the attack on December 4 and published a sample; DoorDash has not confirmed that claim. A proposed class action was filed December 9, 2026.
+- Affected: DoorDash users in the US, Canada, Australia and New Zealand. The majority of the exposed data is contact information: names, email addresses, phone numbers, delivery addresses and drop off locations. For a small subset of Dashers it may also include delivery counts, first delivery date and referral bonus amounts. DoorDash says passwords, full bank account information and payment card information were not accessed.
+- AI component: DoorDash's own statement is the source for the AI element: automated AI tools used to exploit a vulnerability. No tool, model or framework is named, so no attribution to ARTEX or any other named framework is warranted on this record.
+- Status: CONFIRMED (victim disclosure by DoorDash; the dataset scale is REPORTED via Have I Been Pwned, and the actor claim is CLAIMED by The Cabal and unconfirmed).
+- Sources: https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/ ; https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/ ; https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/
+
+### 5.39 FBI PSA I-120526-PSA: cyber actors use Super Intelligence to automate attacks (official advisory)
+- Date: December 5, 2026. Added in the weekly refresh of December 10, 2026.
+- What happened: the FBI's IC3 issued PSA I-120526-PSA, Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector, broadening its November 13, 2026 FLASH on ARTEX (entry 5.3) from one framework to a class of SI enabled agentic frameworks. The PSA says such campaigns have run since at least October 2026 against government, law enforcement and critical infrastructure organizations, automating intrusions from reconnaissance to exfiltration, and it updates TTPs and lists 102 IP addresses as indicators. Its defensive guidance includes taking admin consoles off the open internet, replacing permanent machine credentials with short lived tokens, and barring internal AI tools that read untrusted data from making payments or record changes without human approval.
+- Affected: US government and private sector organizations, per the PSA. The PSA names no victim, actor or incident count of its own.
+- AI component: the whole intrusion chain run by LLM driven agents under human direction. Super Intelligence is the FBI's label for that tooling in this advisory, not a measured capability level.
+- Status: CONFIRMED (official FBI IC3 advisory; entry type is an official report, not a single incident).
+- Sources: https://www.ic3.gov/PSA/2026/PSA261205
+
+### 5.40 Apereo CAS intrusions: human guided LLM assisted actor steals about 9,000 MFA secrets (CrowdStrike)
+- Date: intrusions October 4 to 9, 2026; CrowdStrike report December 7, 2026. Added in the weekly refresh of December 10, 2026.
+- What happened: CrowdStrike Counter Adversary Operations reports that a human guided, LLM assisted actor compromised Apereo CAS single sign on servers at three organizations, a US logistics company, a multinational insurer and a US insurer, between October 4 and 9, 2026, likely through an unauthenticated Spring Expression Language injection flaw with no CVE assigned, patched in CAS 7.3.8.3 in September 2026. Across the intrusions the actor gained remote code execution, changed account passwords, generated SSO tickets, and in the second intrusion exfiltrated about 9,000 TOTP seeds plus Kerberos keytabs and SAML, OAuth and JWT signing material. In the third intrusion the actor reverse engineered a proprietary encryption class in under six minutes using only tools already on the host. CrowdStrike assesses with moderate confidence that the model used was a custom or fine tuned open weight model with reduced refusals, and notes pauses of eight to 21 minutes between bursts, consistent with human intervention at key stages. CrowdStrike recommended that Apereo request a CVE for the flaw.
+- Affected: the three organizations above, and every system their CAS deployments federate, because stolen TOTP seeds and signing material can be used to forge authentication. CAS operators should upgrade to 7.3.8.3 or later and rotate all CAS held secrets.
+- AI component: an LLM agent executing commands at machine speed and improving across successive intrusions, under human guidance. This is the clearest new case in this refresh of learning across intrusions: each of the three attacks was faster and more complex than the one before.
+- Status: REPORTED (CrowdStrike primary threat intelligence report; no victim or maintainer primary document opened for the intrusions themselves).
+- Sources: https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html ; https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159
 
 ## Negative results: what the research did NOT find
 

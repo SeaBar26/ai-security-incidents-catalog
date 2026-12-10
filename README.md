@@ -1,12 +1,12 @@
 # AI Security Incidents Catalog
 
-A catalogued database of **112 AI security incidents, breaches, and AI-enabled hacks** from November 2025 onward, with analysis and defenses. Maintained by [Orakl](https://oraklnews.com), an AI news and security coverage outlet, and updated weekly.
+A catalogued database of **119 AI security incidents, breaches, and AI-enabled hacks** from November 2025 onward, with analysis and defenses. Maintained by [Orakl](https://oraklnews.com), an AI news and security coverage outlet, and updated weekly.
 
 AI did not invent new kinds of hacking. It industrialized the existing kinds: finding old bugs in core software in hours, turning patches into exploits in days, running intrusions at machine speed with stolen credentials, compromising the AI tools developers trust, and impersonating voices and faces well enough to move nine-figure sums. This catalog tracks the confirmed record, entry by entry, with sources.
 
 ## What's inside
 
-- **[catalog.md](catalog.md)**: the full catalog. 112 events in five categories, each written at the level defenders need: what happened, what the AI component was, who was affected, and how it was sourced.
+- **[catalog.md](catalog.md)**: the full catalog. 119 events in five categories, each written at the level defenders need: what happened, what the AI component was, who was affected, and how it was sourced.
 - **[events.csv](events.csv)**: a structured index of every event (id, category, title, CVEs) for filtering, dashboards, and research.
 - **[analysis-and-defenses.md](analysis-and-defenses.md)**: the companion report. How these attacks are built, the controls that actually held up, incident response when AI is in the loop, and a 12 to 24 month outlook. It also keeps an assumptions register and a section on where the research came up empty or claims could not be verified.
 

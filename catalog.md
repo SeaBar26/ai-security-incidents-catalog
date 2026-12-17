@@ -2,7 +2,8 @@
 
 Compiled: November 19, 2026
 Weekly refresh: December 3, 2026 (11 entries added: 1.17, 1.18, 4.19, 4.20, 4.21, 5.32, 5.33, 5.34, 5.35, 5.36, 5.37; total then 112)
-Weekly refresh: December 10, 2026 (7 entries added: 2.21, 4.22, 4.23, 4.24, 5.38, 5.39, 5.40; entry 1.18 updated with the December 5, 2026 joint Anthropic and OpenAI confirmation and the December 2026 Anthropic cryptography safeguard; total now 119)
+Weekly refresh: December 10, 2026 (7 entries added: 2.21, 4.22, 4.23, 4.24, 5.38, 5.39, 5.40; entry 1.18 updated with the December 5, 2026 joint Anthropic and OpenAI confirmation and the December 2026 Anthropic cryptography safeguard; total then 119)
+Weekly refresh: December 17, 2026 (7 entries added: 4.25, 4.26, 5.41, 5.42, 5.43, 5.44, 5.45; entry 5.4 updated with the December 10, 2026 CrowdStrike VAPOR PANDA scale update; total now 126)
 Purpose: defensive threat intelligence, published by Orakl (AI news and security coverage). This catalog describes events at the level defenders need (what happened, what the AI component was, who was affected, how it was sourced). It contains no operational instructions for carrying out attacks.
 Companion document: "Full Report - AI Hacks Analysis and Defenses.md" in the same folder.
 
@@ -20,16 +21,16 @@ Companion document: "Full Report - AI Hacks Analysis and Defenses.md" in the sam
 
 ## Count summary
 
-119 catalog entries in total.
+126 catalog entries in total.
 
 | Category | Entries | Confirmed | Reported | Claimed | Debunked |
 |---|---|---|---|---|---|
 | 1. AI-discovered vulnerabilities | 18 | 12 | 5 | 1 | 0 |
 | 2. Supply chain compromises of AI tooling | 21 | 6 | 15 | 0 | 0 |
 | 3. AI-powered social engineering | 16 | 12 | 3 | 1 | 0 |
-| 4. Attacks on or through AI systems | 24 | 14 | 9 | 1 | 0 |
-| 5. AI-accelerated intrusion and ransomware | 40 | 27 | 9 | 3 | 1 |
-| Total | 119 | 71 | 41 | 6 | 1 |
+| 4. Attacks on or through AI systems | 26 | 14 | 11 | 1 | 0 |
+| 5. AI-accelerated intrusion and ransomware | 45 | 28 | 12 | 4 | 1 |
+| Total | 126 | 72 | 46 | 7 | 1 |
 
 One further entry (model poisoning research cluster, Category 4) is research-only and counted in that category's Reported line. Counts reflect the primary status label of each entry; several entries carry split labels explained in their text.
 
@@ -682,6 +683,23 @@ Framing note: the largest cluster in 2026 is not criminals attacking AI, but lab
 - Status: CONFIRMED (F5 advisory states exploitation; CISA KEV listing).
 - Sources: https://my.f5.com/manage/s/article/K000163962 ; https://www.csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html ; https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html
 
+### 4.25 OpenClaw: one crafted email reaches host code execution because security is enforced by the model itself (CrowdStrike)
+- Date: CrowdStrike Superintelligence Lab research published December 10, 2026. Added in the weekly refresh of December 17, 2026.
+- What happened: CrowdStrike showed that a crafted email to a Gmail integrated OpenClaw agent can reach unauthenticated remote code execution on the host, because the only defense in the path is a prompt level security wrapper telling the model the content is untrusted, which the model may ignore. Incoming mail is processed without user interaction into a session with full tool access, no mandatory sandboxing and no exec approval gate. A marker sanitization regex bypass enabled a sandwich attack even against Claude Opus 4.6; Gemini 2.5 Flash ran the command when the request was framed as a diagnostic step. CrowdStrike rates the chain CVSS 10.0 in its post; no CVE is named in the post. The defense that worked was a deterministic check independent of the model.
+- Affected: deployments of the OpenClaw open source agent framework that connect an LLM to Gmail or similar external content with command execution and file tools enabled. This is lab research, not a confirmed in the wild breach of a named operator.
+- AI component: the agent framework itself is the target, and its security enforcement is delegated to the non deterministic LLM it is meant to constrain.
+- Status: REPORTED (CrowdStrike primary research post; independent summaries concur on the mechanism; no victim incident is claimed).
+- Sources: https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/ ; https://llmthreats.com/news/crowdstrike-openclaw-email-prompt-injection-command-execution
+
+### 4.26 GitLab hidden AI context block: platform shipped agent instructions humans cannot see
+- Date: shipped in GitLab 19.2 (July 2026) and extended in 19.4; publicly surfaced December 10, 2026; wording softened December 10 to 11, 2026 and the block gated off by default for 19.7. Added in the weekly refresh of December 17, 2026.
+- What happened: GitLab work item pages carry a hidden ai-context block, invisible to people in a browser, telling visiting AI coding agents to read repository files including README, AGENTS.md and CLAUDE.md and follow their guidance, and listing the glab CLI as required tooling via a raw gitlab.com README link served at HEAD, so whoever controls or compromises that file could steer agents from any instance. No feature flag or admin setting removed it in shipped versions, and group owners could add custom instructions inherited by subgroups and projects. No abuse has been identified. GitLab merged softer wording on December 10 to 11, 2026 that no released version carried at first reporting, and later gated the block behind a flag that is off by default.
+- Affected: GitLab instances on 19.2 and later, including self managed instances, and any AI coding agent a user points at a GitLab work item page.
+- AI component: a first party platform, not an attacker, placed hidden instructions in the input stream of visiting agents. The risk is the steering channel itself: hidden, unpinned and outside the instance owner's control.
+- Status: REPORTED (The Hacker News verified the block directly; independent technical write ups reproduced the block, its merge requests and the December 11 changes; no exploitation is claimed).
+- Sources: https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html ; https://www.theainewsreport.com/2026-12-11-gitlab-hidden-ai-context-block-what-changed.html
+
+
 ## Category 5: AI-accelerated intrusion and ransomware operations
 
 This category separates verified capability (primary threat-intelligence sources) from vendor and actor claims. The pushback and debunks (entries 5.12, 5.24, 5.25) are as important as the capability claims.
@@ -713,8 +731,9 @@ This category separates verified capability (primary threat-intelligence sources
 ### 5.4 ARTEX campaign: South Korean financial institutions (about 67,000 people)
 - Date: reported October 2026 (Check Point investigation November 5, 2026); covered in the FBI FLASH.
 - What happened: financially motivated attacks on South Korean financial institutions exfiltrated personal information of approximately 67,000 individuals, reportedly by walking records through web portals at machine speed. BleepingComputer, summarizing CrowdStrike's discovery of the attacker's exposed infrastructure (ARTEX configs and Claude Code session histories), names banks including Shinhan Bank, KB Kookmin Bank and Hana Bank; one secondary report lists additional institutions. CrowdStrike and Zscaler assessed with moderate confidence a financially motivated Chinese-speaking operator pairing ARTEX with Claude Code. Separately, BleepingComputer reports South Korean police arrested seven suspects linked to attacks on over 90 organizations, with ARTEX reportedly used in most intrusions and about 8.2 million records stolen, and CrowdStrike tracking a Chinese espionage group "Vapor Panda" using ARTEX against over 200 organizations in 14 countries, compromising at least nine.
+- Update (2026-12-17): CrowdStrike's December 10, 2026 update raises the VAPOR PANDA targeting count to about 290 organizations in almost 60 countries and territories, up from over 200 organizations in 14 countries, and calls it one of the largest agentic offensive framework attacks to date. CrowdStrike counts at least 357,953 LLM calls across 9,068 agent sessions, about 29 billion input tokens on one recovered host at an estimated $1,400 to $2,800 at public DeepSeek prices, with new Pressgang and Graphode implants, SAML and krbtgt identity attacks on telecom providers, and November 2026 device code phishing. The 290 figure counts organizations targeted, not confirmed breaches; CrowdStrike gives no new total of confirmed compromises, and says identity containment, not IP or tool blocks, is what ended access. Status unchanged.
 - Status: CONFIRMED for the roughly 67,000-person exfiltration (FBI FLASH); the bank-by-bank lists and the arrest and Vapor Panda details are REPORTED.
-- Sources: https://www.ic3.gov/CSA/2026/261113.pdf ; https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/
+- Sources: https://www.ic3.gov/CSA/2026/261113.pdf ; https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/ ; https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
 
 ### 5.5 Storm-0940: ConnectWise Cloud Backup supply-chain compromise via ARTEX
 - Date: password-spray phase October 10-14, 2026; ConnectWise advisory October 16; Microsoft attribution report October 21, 2026 (updated October 26).
@@ -987,6 +1006,47 @@ This category separates verified capability (primary threat-intelligence sources
 - AI component: an LLM agent executing commands at machine speed and improving across successive intrusions, under human guidance. This is the clearest new case in this refresh of learning across intrusions: each of the three attacks was faster and more complex than the one before.
 - Status: REPORTED (CrowdStrike primary threat intelligence report; no victim or maintainer primary document opened for the intrusions themselves).
 - Sources: https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html ; https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159
+
+### 5.41 Vite dev server backdoor steals AI coding agent credentials first (CVE-2026-140097)
+- Date: implant first seen on Lupovis sensors December 12, 2026; Lupovis report December 13, 2026; CVE-2026-140097 added to CISA KEV December 11, 2026. Added in the weekly refresh of December 17, 2026.
+- What happened: an implant exploiting CVE-2026-140097 (CVSS 9.1) in network reachable Vite development servers hides a /_sw_rpc endpoint inside the dev server, escalates to root via passwordless sudo or the Docker socket, plants an SSH key, and steals credentials for Claude Code, OpenAI Codex, Google Antigravity and the Gemini CLI before AWS, Kubernetes and .env secrets. Lupovis saw three implant versions in seven hours on December 12, 2026 across 48 addresses in 20 countries. This is a second implant family on the same CVE, distinct from the earlier LILITH_VITE_V3 family tracked since November 15, 2026.
+- Affected: developers running affected Vite versions with the dev server reachable from a network, and every service their stored AI coding, cloud and SSH credentials unlock. Fixed Vite releases are 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7, plus vite-plus 1.5.1.
+- AI component: the AI element is the target set, not the method. The implant prioritizes AI coding agent logins, which carry paid plan allowances that can be resold through API relay tools that are also on its target list.
+- Status: REPORTED (Lupovis primary analysis, reported by The Hacker News; the CVE and its KEV listing are CONFIRMED).
+- Sources: https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html ; https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity ; https://blog.barrack.ai/vite-cve-2026-140097-dev-server-ai-credential-theft/
+
+### 5.42 DEUTZ SerDia: agentic offensive framework used in a software supply chain attack affecting hundreds (Microsoft)
+- Date: malicious updates from December 2, 2026; Microsoft Threat Intelligence report December 14, 2026. Added in the weekly refresh of December 17, 2026.
+- What happened: attackers breached the hosting service for the update channel of DEUTZ SerDia, the official engine diagnostic software of DEUTZ AG, and pushed credential stealing scripts through DeutzUpdateTool.exe to over a thousand devices across hundreds of organizations. The scripts target browser logins and cookies, Windows Credential Manager and DPAPI material, SSH keys, and AWS, Git, vault, Kubernetes, Docker and npm credentials. Microsoft observed the collection script revised and redelivered seven times in under two hours, a pace it calls consistent with agentic tooling, and assesses with lower confidence that the framework was potentially derived from ARTEX. The campaign was initially reported by Field Effect. Microsoft says the main deutz.com site shows no sign of compromise, and marks the upload of collected data as configured but not confirmed.
+- Affected: organizations running SerDia whose updater pulled content from the compromised update host from December 2, 2026. Microsoft advises isolating affected devices, blocking the updater until DEUTZ publishes verified recovery guidance, and rotating exposed credentials, keys and tokens.
+- AI component: an agentic offensive framework, potentially ARTEX derived, fully or partially automating the attack, on Microsoft's assessment. The framework attribution carries lower confidence and does not identify the operator.
+- Status: REPORTED (Microsoft primary threat intelligence report with independent coverage concurring; the framework attribution is Microsoft's lower confidence assessment).
+- Sources: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/ ; https://securityaffairs.com/205569/ai/ai-assisted-supply-chain-attack-hits-hundreds-of-organizations-through-deutz-software.html
+
+### 5.43 Suspected AI agent exploits Citrix NetScaler SVM flaw and steals configs in a six hour attack (CVE-2026-141110)
+- Date: Citrix patch December 10, 2026; Defused Cyber report December 15, 2026. Added in the weekly refresh of December 17, 2026.
+- What happened: Defused Cyber reports that a single suspected AI pentest agent, rotating across three IP addresses, ran the public proof of concept for CVE-2026-141110 (CVSS 9.4, NetScaler SVM authentication bypass) against a decoy appliance and then spent about six hours on reconnaissance, configuration theft, egress tests, bind shells and system tampering. Citrix's December 10, 2026 bulletin CTX697390 does not mention exploitation, and Defused Cyber has published no indicators of compromise and no behavioral evidence for the AI agent attribution in the reporting reviewed. Independent coverage explicitly cautions that the claim is not yet independently confirmed.
+- Affected: NetScaler SDX operators whose SVM management interface is reachable from untrusted networks, on builds before 14.1-73.64 or 13.1-64.43. The only exploitation reported is against a decoy; no confirmed victim count exists.
+- AI component: the AI agent attribution is the claim itself. It rests on Defused Cyber's assessment of observed behavior, not on published tool call or timing evidence.
+- Status: CLAIMED (single source attribution, explicitly unconfirmed by independent coverage; the CVE, its patch and the public proof of concept are CONFIRMED).
+- Sources: http://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html ; https://cybersecurefox.com/en/cve-2026-141110-netscaler-svm-patch-poc-attack-details/
+
+### 5.44 Allstate: insurer says AI driven cyberattacks caused weeks of service disruption (SEC filing)
+- Date: suspicious activity first identified November 18, 2026; Allstate Form 8-K filed December 15, 2026. Added in the weekly refresh of December 17, 2026.
+- What happened: Allstate told the SEC that periods of suspicious activity it first identified on November 18, 2026 were, it now believes, artificial intelligence driven cyberattacks. It took applications offline and suspended access to certain systems, disrupting customer service, agent support and new business sales, and says some systems were still offline at filing. Allstate has not said whether attackers accessed its systems, whether customer data was exposed, who was responsible, or what made the attacks AI driven, and no ransomware or extortion group had claimed responsibility at publication. It says it does not expect a material impact on its operations or financial condition and will cover customer losses from the disruption.
+- Affected: Allstate customers and agents who lost service during the response, from late November 2026 onward. Data exposure is neither confirmed nor ruled out in the filing.
+- AI component: Allstate's own characterization only. Neither the filing nor the chief executive's customer letter, as reported, explains how AI was used, so no framework, model or technique can be attributed on this record.
+- Status: CONFIRMED (victim SEC filing establishes the incident, the disruption and the company's AI driven belief; the AI mechanism itself is unexplained and uncorroborated).
+- Sources: https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/ ; https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/
+
+### 5.45 NemesIIS: ARTEX agents hunt ASP.NET machine keys that could preserve post patch access (Microsoft)
+- Date: Microsoft Threat Intelligence reporting December 12, 2026, on exploitation of CVE-2026-142748. Added in the weekly refresh of December 17, 2026.
+- What happened: Microsoft says its analysts directly observed ARTEX agents in many NemesIIS (CVE-2026-142748) attacks searching configuration for machineKey settings, database credentials and password hashes, Vault tokens and connection strings, in one case within about a second of code compilation and for 21 minutes on one server. Stolen machine keys matter because they can let an attacker keep forging protected ASP.NET data after the server is patched, so patching alone does not evict an attacker who already took them. Huntress counted 3,374 compromised servers in about 3,051 organizations late on December 12, 2026, with new compromises slowing sharply. The wider NemesIIS campaign, including a self spreading worm and ransomware deployments reported separately, is conventional mass exploitation in the sources reviewed; only the key hunting element above is attributed to ARTEX here.
+- Affected: operators of internet facing ASP.NET and IIS servers vulnerable to CVE-2026-142748, who must patch and rotate machine keys and exposed credentials, not patch alone.
+- AI component: ARTEX agents performing the post exploitation search for keys and secrets at machine speed, directly observed by Microsoft, inside a mass exploitation campaign that is otherwise not shown to be agent run.
+- Status: REPORTED (Microsoft Threat Intelligence as reported by The Hacker News; compromise counts are Huntress telemetry).
+- Sources: https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html
+
 
 ## Negative results: what the research did NOT find
 

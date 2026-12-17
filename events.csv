@@ -78,6 +78,8 @@ id,category,event,cves
 4.22,Attacks on or through AI systems,GitCopies: 531 websites serving a fake backup skill to AI coding agents (Unit 42),
 4.23,Attacks on or through AI systems,ClickFix campaign installs the OpenCode AI agent to steal victim data (Microsoft Threat Intelligence),
 4.24,Attacks on or through AI systems,F5 AI Guardrails and AI Red Team SSRF flaw exploited in the wild (CVE-2026-144435),CVE-2026-144435
+4.25,Attacks on or through AI systems,OpenClaw: one crafted email reaches host code execution because security is enforced by the model itself (CrowdStrike),
+4.26,Attacks on or through AI systems,GitLab hidden AI context block: platform shipped agent instructions humans cannot see,
 5.1,AI-accelerated intrusion and ransomware,GTIG November 2026: exploit_agent and autonomous patch-diffing,
 5.2,AI-accelerated intrusion and ransomware,Anthropic GTG-1002: AI-orchestrated espionage campaign,
 5.3,AI-accelerated intrusion and ransomware,FBI FLASH-20261113-001: ARTEX autonomous penetration-testing framework,
@@ -118,3 +120,8 @@ id,category,event,cves
 5.38,AI-accelerated intrusion and ransomware,DoorDash breach: automated AI tools used to exploit a vulnerability and steal user data,
 5.39,AI-accelerated intrusion and ransomware,FBI PSA I-120526-PSA: cyber actors use Super Intelligence to automate attacks (official advisory),
 5.40,AI-accelerated intrusion and ransomware,"Apereo CAS intrusions: human guided LLM assisted actor steals about 9,000 MFA secrets (CrowdStrike)",
+5.41,AI-accelerated intrusion and ransomware,Vite dev server backdoor steals AI coding agent credentials first (CVE-2026-140097),CVE-2026-140097
+5.42,AI-accelerated intrusion and ransomware,DEUTZ SerDia: agentic offensive framework used in a software supply chain attack affecting hundreds (Microsoft),
+5.43,AI-accelerated intrusion and ransomware,Suspected AI agent exploits Citrix NetScaler SVM flaw and steals configs in a six hour attack (CVE-2026-141110),CVE-2026-141110
+5.44,AI-accelerated intrusion and ransomware,Allstate: insurer says AI driven cyberattacks caused weeks of service disruption (SEC filing),
+5.45,AI-accelerated intrusion and ransomware,NemesIIS: ARTEX agents hunt ASP.NET machine keys that could preserve post patch access (Microsoft),

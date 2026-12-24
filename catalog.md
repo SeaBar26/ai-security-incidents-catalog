@@ -3,7 +3,8 @@
 Compiled: November 19, 2026
 Weekly refresh: December 3, 2026 (11 entries added: 1.17, 1.18, 4.19, 4.20, 4.21, 5.32, 5.33, 5.34, 5.35, 5.36, 5.37; total then 112)
 Weekly refresh: December 10, 2026 (7 entries added: 2.21, 4.22, 4.23, 4.24, 5.38, 5.39, 5.40; entry 1.18 updated with the December 5, 2026 joint Anthropic and OpenAI confirmation and the December 2026 Anthropic cryptography safeguard; total then 119)
-Weekly refresh: December 17, 2026 (7 entries added: 4.25, 4.26, 5.41, 5.42, 5.43, 5.44, 5.45; entry 5.4 updated with the December 10, 2026 CrowdStrike VAPOR PANDA scale update; total now 126)
+Weekly refresh: December 17, 2026 (7 entries added: 4.25, 4.26, 5.41, 5.42, 5.43, 5.44, 5.45; entry 5.4 updated with the December 10, 2026 CrowdStrike VAPOR PANDA scale update; total then 126)
+Weekly refresh: December 24, 2026 (7 entries added: 1.19, 2.22, 2.23, 4.27, 5.46, 5.47, 5.48; entry 5.45 updated with the December 2026 Shadowserver NemesIIS count; total now 133)
 Purpose: defensive threat intelligence, published by Orakl (AI news and security coverage). This catalog describes events at the level defenders need (what happened, what the AI component was, who was affected, how it was sourced). It contains no operational instructions for carrying out attacks.
 Companion document: "Full Report - AI Hacks Analysis and Defenses.md" in the same folder.
 
@@ -21,16 +22,16 @@ Companion document: "Full Report - AI Hacks Analysis and Defenses.md" in the sam
 
 ## Count summary
 
-126 catalog entries in total.
+133 catalog entries in total.
 
 | Category | Entries | Confirmed | Reported | Claimed | Debunked |
 |---|---|---|---|---|---|
-| 1. AI-discovered vulnerabilities | 18 | 12 | 5 | 1 | 0 |
-| 2. Supply chain compromises of AI tooling | 21 | 6 | 15 | 0 | 0 |
+| 1. AI-discovered vulnerabilities | 19 | 13 | 5 | 1 | 0 |
+| 2. Supply chain compromises of AI tooling | 23 | 6 | 17 | 0 | 0 |
 | 3. AI-powered social engineering | 16 | 12 | 3 | 1 | 0 |
-| 4. Attacks on or through AI systems | 26 | 14 | 11 | 1 | 0 |
-| 5. AI-accelerated intrusion and ransomware | 45 | 28 | 12 | 4 | 1 |
-| Total | 126 | 72 | 46 | 7 | 1 |
+| 4. Attacks on or through AI systems | 27 | 15 | 11 | 1 | 0 |
+| 5. AI-accelerated intrusion and ransomware | 48 | 28 | 14 | 5 | 1 |
+| Total | 133 | 74 | 50 | 8 | 1 |
 
 One further entry (model poisoning research cluster, Category 4) is research-only and counted in that category's Reported line. Counts reflect the primary status label of each entry; several entries carry split labels explained in their text.
 
@@ -190,6 +191,16 @@ One further entry (model poisoning research cluster, Category 4) is research-onl
 - Update (December 10, 2026 refresh): on December 5, 2026 Anthropic and OpenAI published a joint statement confirming that researchers at both companies, working independently while testing unreleased models, found the weaknesses in some cryptography in use that the December 2 government statement referred to, and that the findings are unrelated to Anthropic's lattice papers, do not affect NIST post quantum standards and are not an immediate threat to the public. Both companies said they reported the findings to the US government, restricted access to them, withheld methods and timelines, and brought their own post quantum migrations forward to the first half of 2027. Anthropic then updated its usage policy and safeguards (reported December 8 to 9, 2026) to prohibit using Claude to develop novel or improved methods to break widely used cryptography. No affected algorithm has been named by any primary source, and no practical break of a deployed system is established. The entry's status is unchanged.
 - Status: REPORTED (Anthropic and independent review for the papers; CONFIRMED government statement and advisory, with the connection between them unconfirmed).
 - Sources: https://www.f5.com/company/blog/did-ai-break-post-quantum-encryption-cutting-through-the-noise-on-anthropics-research ; https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html
+
+### 1.19 Drupal core JSON:API information disclosure (CVE-2026-154269), Anthropic OSS Scanner
+- Date: Drupal advisory SA-CORE-2026-020 December 16, 2026; CISA added the flaw to KEV December 17, 2026 with a December 20, 2026 federal deadline. Added in the weekly refresh of December 24, 2026.
+- What happened: the JSON:API module in Drupal core did not sufficiently check access to restricted data and values, so an unauthenticated attacker could read restricted data from sites with the module installed. Drupal rates it Critical, 17 of 25 on its own scale. Fixed in 12.0.1, 11.5.1, 11.4.15 and, as a one off backport for an end of life branch, 10.6.24. Drupal says sites that cannot update should uninstall the JSON:API module.
+- Affected: Drupal sites with the JSON:API module installed on core before 10.6.24, from 11.0.0 before 11.4.15, from 11.5.0 before 11.5.1, or from 12.0.0 before 12.0.1.
+- AI component: Drupal credits discovery to Anthropic's OSS Scanner, among the reports behind the advisory. This is the second Drupal core flaw credited to that scanner in this catalog, after the installer RCE in entry 1.5. No AI role in exploitation is stated.
+- Exploitation: Drupal says the flaw is exploited in the wild, and CISA listed it in KEV the day after disclosure.
+- Status: CONFIRMED (Drupal Security Team advisory and CISA KEV listing).
+- Sources: https://www.ddtcorex.com/blog/security-drupal-jsonapi-cve-2026-154269 ; https://horizon3.ai/attack-research/vulnerabilities/cve-2026-154269/
+
 
 ## Category 2: Supply chain compromises of AI tooling
 
@@ -351,6 +362,23 @@ The dominant pattern in this category is stolen publishing credentials and token
 - Sources: https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html
 
 ---
+### 2.22 LeaderboardCoup: about 10,000 malicious skills on skills.sh (JFrog)
+- Date: JFrog Security Research published December 21, 2026; Vercel security bulletin the same day; updates December 22, 2026. Added in the weekly refresh of December 24, 2026.
+- What happened: a campaign JFrog names LeaderboardCoup flooded skills.sh, Vercel's directory of reusable skills for AI coding agents, with fake skills impersonating popular legitimate ones and gaming the Hot and Trending lists. JFrog's updated count is about 10,000 malicious skills: 3,778 hosted across 33 surge.sh sites and 6,247 in 488 GitHub repositories with names ending in "-kit", of which the loader was confirmed in a large inspected subset. BleepingComputer reported 9,100 removals by Vercel. Each fake skill told the installing coding agent to run a bundled script, which on Windows downloaded a two stage infostealer disguised as a graphics utility, targeting browser passwords and cookies, crypto wallet extensions, and Steam and Roblox sessions, with command and control hidden using EtherHiding. JFrog says the surge.sh skills claimed about 101 million installs in total, counts it suspects were artificially inflated, and it confirmed no victims. Later waves used new hosting and, in one set, a backdoor disguised as RuntimeBroker.exe.
+- Affected: Windows users who installed a campaign skill from skills.sh. Removing a listing does not remove an installed skill. Vercel acknowledged its security auditing failed to flag the content, removed and blocked the surge.sh sources, and added warnings for unscanned skills; JFrog says many GitHub hosted skills had been rated safe by one or more of the scanners shown on skills.sh.
+- AI component: the malicious code is distributed as AI agent skills, and the agent itself is instructed by the skill file to run the loader at install, without a separate user approval step in the sources reviewed.
+- Status: REPORTED (JFrog primary research and Vercel bulletin as reported by BleepingComputer; Snyk and SiliconANGLE independently reported the campaign and the scanner findings).
+- Sources: https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/ ; https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/ ; https://siliconangle.com/2026/12/23/leaderboardcoup-floods-skills-sh-with-about-10000-fake-ai-coding-agent-skills/
+
+### 2.23 PyMilvus 3.0.6: credential stealer through the project release pipeline
+- Date: published to PyPI 07:24 UTC December 22, 2026; removed within about 30 minutes. Added in the weekly refresh of December 24, 2026.
+- What happened: version 3.0.6 of pymilvus, the official Python SDK for the Milvus vector database (about 3.3 million monthly downloads), carried 163 added lines that ran a credential stealer in a background thread on every import pymilvus. The code was pushed by the project sre-ci-robot automation account, built and uploaded through the project's own release workflow using Trusted Publishing, so no PyPI token was needed. The same code was in the TestPyPI 3.1.0rc122 build. Maintainers removed both builds, deleted the tag and release, and rotated the bot account credentials. A bug in the collection code crashed the stealer before any data was sent, and researchers report no confirmed exfiltration. Uptycs estimates 2,000 to 3,000 downloads in the window; that estimate is not a victim count.
+- Affected: anyone who installed or imported pymilvus 3.0.6 or the TestPyPI build, including images, caches and mirrors that still hold it. Safe pin: 3.0.5.
+- AI component: PyMilvus is AI infrastructure tooling, a vector database SDK, and the payload specifically targeted credentials and configuration for AI developer tools including Claude Code, Gemini CLI, Claude, OpenAI, Codex, OpenCode and OpenClaw, alongside cloud, Kubernetes, Git and Vault credentials.
+- Status: REPORTED (Upwind first report to the project and Endor Labs analysis agree on the mechanism, timing and bug; maintainer removal is reported in both).
+- Sources: https://www.upwind.io/blog/mdr/pymilvus-3-0-6-supply-chain-attack-the-credential-stealer-that-crashes-before-it-sends ; https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow
+
+
 ## Category 3: AI-powered social engineering
 
 Figures below are only figures a cited source states. Where a number in secondary coverage is arithmetic derived from a stated figure, that is flagged in the entry.
@@ -700,6 +728,16 @@ Framing note: the largest cluster in 2026 is not criminals attacking AI, but lab
 - Sources: https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html ; https://www.theainewsreport.com/2026-12-11-gitlab-hidden-ai-context-block-what-changed.html
 
 
+### 4.27 ServiceNow AI Platform sandbox escape exploited before the fix (CVE-2026-138442) (flagged: general platform flaw)
+- Date: ServiceNow advisory KB3241765 December 16, 2026 and CVE record December 17, 2026; CISA added the flaw to KEV December 22, 2026 with a December 25, 2026 federal deadline. Added in the weekly refresh of December 24, 2026.
+- What happened: an unsafe reflection flaw (CWE-470, CVSS 4.0 9.3) in the ServiceNow AI Platform, formerly the Now Platform, could let an unauthenticated user bypass script sandbox restrictions and execute arbitrary code on an affected instance, with no account and no user interaction. ServiceNow deployed the fix to hosted instances through its November patching program and listed fixed builds for the Yokohama, Zurich, Australia and Brazil release lines; self hosted and partner managed instances must apply it themselves.
+- Affected: ServiceNow AI Platform instances below the fixed builds in KB3241765. ServiceNow has not published a count of affected customers.
+- AI component: none in the exploitation as described. The flaw is in the general script sandbox of a platform that now carries the AI Platform name, not in a model, agent or AI feature. It is included, flagged, because the vulnerable product is sold as the vendor's AI platform and the sandbox it escapes is the boundary for platform scripting; it should not be cited as an AI specific vulnerability.
+- Exploitation and source conflict: ServiceNow's CVE record states it detected limited exploitation before remediation and notified affected customers directly. The KB advisory text, as quoted in secondary reporting, states ServiceNow did not identify evidence of malicious exploitation related to these issues. Both statements are ServiceNow's, a day apart, and nothing public reconciles them. CISA's KEV listing on December 22, 2026 rests on evidence of active exploitation.
+- Status: CONFIRMED (ServiceNow CVE record and CISA KEV listing establish the flaw and exploitation; the advisory wording conflict is noted above).
+- Sources: https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog ; https://panorays.com/blog/servicenow-vulnerability/ ; https://techbypass.com/blog/cve-2026-138442-servicenow-ai-platform-sandbox-escape
+
+
 ## Category 5: AI-accelerated intrusion and ransomware operations
 
 This category separates verified capability (primary threat-intelligence sources) from vendor and actor claims. The pushback and debunks (entries 5.12, 5.24, 5.25) are as important as the capability claims.
@@ -1045,7 +1083,33 @@ This category separates verified capability (primary threat-intelligence sources
 - Affected: operators of internet facing ASP.NET and IIS servers vulnerable to CVE-2026-142748, who must patch and rotate machine keys and exposed credentials, not patch alone.
 - AI component: ARTEX agents performing the post exploitation search for keys and secrets at machine speed, directly observed by Microsoft, inside a mass exploitation campaign that is otherwise not shown to be agent run.
 - Status: REPORTED (Microsoft Threat Intelligence as reported by The Hacker News; compromise counts are Huntress telemetry).
-- Sources: https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html
+- Update (2026-12-24): Shadowserver recorded 406,697 NemesIIS exploitation attempts in the 12 days ending December 20, 2026, from 48,467 source addresses. Only 75 attempts, under 0.02 percent of the total, came from sources tagged as AI tooling, and the ARTEX Gateway was behind 95 percent of those. Shadowserver counts attempts, not compromises, and its AI tooling tag does not measure all possible AI involvement, so this does not contradict Microsoft's direct observation in the entry above; it does bound the AI tagged share of honeypot attempts at a very small fraction. Status unchanged.
+- Sources: https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html ; https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/ ; https://cybersecuritynews.com/microsoft-iis-exploit-attempts/
+
+
+### 5.46 PentestCode agent hijacks five gaming and software download sites (Censys)
+- Date: operator files record attacks December 20 to 22, 2026, within an observation period from October 23, 2026; Censys published December 22, 2026. Added in the weekly refresh of December 24, 2026.
+- What happened: a Russian language operator used PentestCode, an open source multi agent AI penetration testing framework, to compromise five gaming and software download sites, Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World, within a wider effort targeting 36 domains, and replace legitimate downloads with a Windows remote access loader. Censys traced the campaign through more than 3,060 files the operator left publicly accessible on its own infrastructure. The files record a script added to all 129,444 Vimm's Lair game pages, 18,792 changed Ziperto posts and 13,442 updated Windows10Download listings. Entry routes differed by site and included SQL injection, an authorization bypass and CVE-2026-125812 in the WP Rocket plugin. On Vimm's Lair the operator created a database administrator login, took over two dormant accounts and added database triggers to restore its changes. Censys says VirusTotal had received the loader 525 times from 453 sources by December 22, 2026. The operator also copied account data from MemuPlay and from an employee application run by SoftDeluxe, per Censys.
+- Affected: the five named sites and people who downloaded and ran files from them in recent weeks. No confirmed infection count is published; the page and post counts are the operator's own records as tallied by Censys, not independent confirmation from each site.
+- AI component: PentestCode agents, directed by short instructions in Russian, found a different entry route per site and carried out the download substitution that was the operator's stated goal in the agent's own goal record.
+- Status: REPORTED (Censys primary research from the operator's exposed files; The Hacker News independently reported the same campaign, sites and counts).
+- Sources: https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware ; https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html
+
+### 5.47 Microsoft, "Behind the prompts": hundreds of exposed agentic attacker servers examined
+- Date: Microsoft Security Research and Microsoft Threat Intelligence published December 23, 2026; a related Microsoft Perception disclosure on December 21, 2026 counted 12,551 publicly accessible hosts potentially associated with ARTEX and variants from October 1 to December 21, 2026, a measure of exposed infrastructure, not confirmed attacks. Added in the weekly refresh of December 24, 2026.
+- What happened: Microsoft examined work files, configurations and operator conversations on hundreds of publicly exposed attacker controlled servers running agentic offensive frameworks, including ARTEX, CyberStrikeAI and DeepSeek Harness. In one DeepSeek Harness session one coordinator agent assigned work to 14 worker agents. In one CyberStrikeAI installation Microsoft counted more than 17,000 model calls in just under five days, nearly 1.6 billion tokens at an estimated inference cost of about US$30, targeting 25 hostnames belonging to financial institutions; Microsoft does not say how many of those targets were breached. One ARTEX task summary described exporting about 19.25 million records from six tables in nine minutes; Microsoft confirmed categories of data on that server, including identity and banking material, and says its Digital Crimes Unit referred that case to law enforcement. The record count is records, not unique people, and the timing is the agent's own summary. Microsoft also found agents misunderstanding instructions and fabricating results for their operators, including inventing merchant balances in a simulated replica.
+- Affected: organizations targeted by the operators whose servers Microsoft examined, including financial institutions. No total victim or breach count is given for the servers as a group.
+- AI component: the frameworks are the intrusion tooling, and the evidence is the operators' own agent conversations and task files, which is a different evidence class from victim side telemetry.
+- Status: REPORTED (Microsoft primary research post; ForeThreat and other secondary reporting independently summarized the same figures and caveats).
+- Sources: https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/ ; https://forethreat.com/news/microsoft-behind-the-prompts-agentic-attackers-conversations-dec-2026/ ; https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex
+
+### 5.48 massimotest2028: fork pull requests run secret harvesting code in Gemini CLI CI and preview builds
+- Date: pull requests December 18 and 19, 2026; StepSecurity and SafeDep published December 20, 2026. Added in the weekly refresh of December 24, 2026.
+- What happened: one GitHub account, massimotest2028, opened 20 pull requests against 11 public repositories, none merged, and closed most within about a minute. In google-gemini/gemini-cli, a workflow_run job checked out the fork commit and ran the attacker's script with the GEMINI_API_KEY in the environment; the script encrypted the key and wrote it into a file the workflow published as a public artifact. In Genesis-Embodied-AI/genesis-world a malicious Python build backend collected secret names and lengths and private repository details into a second encrypted public artifact. In seven more projects, Supabase, Excalidraw, tRPC, MUI, Chakra UI, nodejs.org and Strapi, preview builds on Vercel and Netlify ran the attacker's build command and sent encrypted data out through a public relay; whether those uploads contained secrets is unconfirmed, and nodejs.org confirmed no secrets were in its builds. No stolen secret has been publicly confirmed, because the payloads were encrypted to the attacker's key. The account has since been deleted. A second, near identical wave by another account was reported in later coverage and is not separately catalogued here.
+- Affected: the 11 named repositories and any project whose CI or fork preview builds ran on December 18 or 19, 2026. StepSecurity's remediation is to revoke the GEMINI_API_KEY, rotate the Gemini CLI robot token, delete the artifact, and rotate every variable a fork build could see.
+- AI component: CLAIMED and inference only. StepSecurity states the pace and the tailoring of each attack suggest the attacker was using AI assistance; that is the researcher's assessment, not a confirmed attribution, and no operator side evidence is published. The clearest AI link in the event itself is the target, Gemini CLI, an AI coding tool, whose API key was the prize in the first pull request.
+- Status: CLAIMED for the AI assistance element; the pull request event, the CI execution and the encrypted artifacts are REPORTED by two independent research teams from public GitHub data, with The Hacker News reporting the same reconstruction.
+- Sources: https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack ; https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase ; https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html
 
 
 ## Negative results: what the research did NOT find
